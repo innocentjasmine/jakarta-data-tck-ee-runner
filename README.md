@@ -147,3 +147,10 @@ This project is licensed under the **Eclipse Public License 2.0**. See [LICENSE]
 ## Maintainer
 
 **Mohan Lal** &mdash; [@mhnuk2007](https://github.com/mhnuk2007)
+
+## Compare test results
+
+After running the provider modules, run
+`python3 scripts/tck_report.py` from the checkout for a side-by-side Markdown
+comparison, or pass `--format csv` for spreadsheet-friendly counts. See
+[Testing Guide](TESTING.md#compare-surefire-reports) for examples.
