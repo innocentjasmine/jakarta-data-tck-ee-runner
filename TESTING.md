@@ -111,3 +111,20 @@ When filing an issue, provide:
 2. Exact Maven command line
 3. Full stack trace and server log excerpt
 4. Java, Maven, and target server version/commit
+
+## Compare Surefire reports
+
+The report reads local `TEST-*.xml` files under the runner modules'
+`target/surefire-reports` directories. It does not start a runtime or run tests.
+Python 3 is sufficient; no extra Python packages are required.
+
+```bash
+python3 scripts/tck_report.py > tck-comparison.md
+python3 scripts/tck_report.py --format csv > tck-comparison.csv
+python3 -m unittest discover -s scripts -p 'test_tck_report.py'
+```
+
+Pass `--root /path/to/checkout` to read reports from a different checkout.
+The comparison summarizes pass, fail, error, and skip counts by test class.
+Missing data is not treated as zero, and different observed counts are
+highlighted. Remove stale reports before running the TCK for a new comparison.
